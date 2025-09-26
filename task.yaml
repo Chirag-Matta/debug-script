@@ -13,8 +13,10 @@ instruction: |
         * Extracts /app/backups/backup.tar.gz into /app/restore/
         * Logs "Restore completed successfully" to /app/logs/restore.log
     - cleanup.sh:
-        * Deletes backup files older than 7 days
+        * Deletes backup files older than 7 days from /app/backups/
         * Logs deletions to /app/logs/cleanup.log
+        * When files are deleted, logs "Cleanup completed - deleted old backups"
+        * When no old files found, logs "Cleanup completed - no old backups found"
 
   The scripts must handle errors gracefully (e.g., missing files/dirs) and exit with a non-zero status on failure.
 
