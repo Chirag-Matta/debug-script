@@ -1,0 +1,34 @@
+instruction: |
+  You are given three faulty Bash scripts in /app/scripts/:
+    - backup.sh: supposed to archive /app/data/ into /app/backups/backup.tar.gz
+    - restore.sh: supposed to extract /app/backups/backup.tar.gz back into /app/restore/
+    - cleanup.sh: supposed to delete old backups (older than 7 days) from /app/backups/
+
+  Each script contains multiple bugs (wrong flags, bad variables, missing checks).
+  Your task is to debug and fix all three scripts so that:
+    - backup.sh:
+        * Creates /app/backups/backup.tar.gz from /app/data/
+        * Logs "Backup completed successfully" to /app/logs/backup.log
+    - restore.sh:
+        * Extracts /app/backups/backup.tar.gz into /app/restore/
+        * Logs "Restore completed successfully" to /app/logs/restore.log
+    - cleanup.sh:
+        * Deletes backup files older than 7 days
+        * Logs deletions to /app/logs/cleanup.log
+
+  The scripts must handle errors gracefully (e.g., missing files/dirs) and exit with a non-zero status on failure.
+
+author_name: Chirag Matta
+author_email: mattachirag980@gmail.com
+difficulty: medium
+category: debugging
+tags:
+  - bash
+parser_name: pytest
+max_agent_timeout_sec: 360.0
+max_test_timeout_sec: 60.0
+run_tests_in_same_shell: false
+disable_asciinema: false
+estimated_duration_sec:
+expert_time_estimate_min: 40
+junior_time_estimate_min: 85
