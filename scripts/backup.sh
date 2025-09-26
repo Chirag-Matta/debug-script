@@ -1,14 +1,18 @@
 #!/bin/bash
+set -euo pipefail
 
 DATA="/app/data"
 BACKUP="/app/backups"
 LOG="/app/logs/backup.log"
 
-# wrong variable
-mkdir -p $BACKUP_DIR
+mkdir -p "$BACKUP"
+mkdir -p "$(dirname "$LOG")"
 
-# wrong tar options
-tar -xvf "$DATA" > "$BACKUP/backup.tar.gz"
+if [ ! -d "$DATA" ]; then
+    echo "Error: Data directory $DATA does not exist" >&2
+    exit 1
+fi
 
-# missing proper log
-echo "Done"
+(cd "$DATA" && tar -czf "$BACKUP/backup.tar.gz" .)
+
+echo "Backup completed successfully" > "$LOG"

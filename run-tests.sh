@@ -1,10 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
-# Define test directory
-TEST_DIR=/tests
+if ! command -v pytest &> /dev/null; then
+    echo "Installing pytest..."
+    apt-get update && apt-get install -y python3 python3-pip
+    pip3 install pytest
+fi
 
-# Source setup script
-source $TEST_DIR/setup-uv-pytest.sh
-
-# Run the pytest runner
-bash $TEST_DIR/run-uv-pytest.sh
+cd /app
+python3 -m pytest tests/ -v

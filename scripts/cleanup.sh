@@ -1,11 +1,23 @@
 #!/bin/bash
-# BROKEN CLEANUP SCRIPT
+set -euo pipefail
 
 DIR="/app/backups"
 LOG="/app/logs/cleanup.log"
 
-# wrong find syntax
-find "$DIR" -mtime +7 -delete -print > "$LOG"
+mkdir -p "$(dirname "$LOG")"
 
-# missing error handling
-echo "clean"
+if [ ! -d "$DIR" ]; then
+    echo "Error: Directory $DIR does not exist" | tee "$LOG"
+    exit 1
+fi
+
+if find "$DIR" -name "*.tar.gz" -mtime +7 -print -delete > "$LOG" 2>&1; then
+    if [ -s "$LOG" ]; then
+        echo "Cleanup completed - deleted old backups" >> "$LOG"
+    else
+        echo "Cleanup completed - no old backups found" > "$LOG"
+    fi
+else
+    echo "Error: Cleanup failed" | tee "$LOG"
+    exit 1
+fi

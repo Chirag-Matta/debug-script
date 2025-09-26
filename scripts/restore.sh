@@ -1,16 +1,21 @@
 #!/bin/bash
-# BROKEN RESTORE SCRIPT
+set -euo pipefail
 
 ARCHIVE="/app/backups/backup.tar.gz"
 TARGET="/app/restore"
 LOG="/app/logs/restore.log"
 
-# wrong test
-if [ -f "$TARGET" ]; then
-  mkdir "$TARGET"
+mkdir -p "$(dirname "$LOG")"
+
+if [ ! -f "$ARCHIVE" ]; then
+    echo "Error: Archive $ARCHIVE does not exist" >&2
+    exit 1
 fi
 
-# wrong tar direction
-tar -czf "$ARCHIVE" "$TARGET"
+if [ ! -d "$TARGET" ]; then
+    mkdir -p "$TARGET"
+fi
 
-echo "restored" > log.txt
+tar -xzf "$ARCHIVE" -C "$TARGET"
+
+echo "Restore completed successfully" > "$LOG"
